@@ -1,3 +1,4 @@
+import fs from "fs/promises";
 import path from "path";
 
 export async function GET(
@@ -6,7 +7,17 @@ export async function GET(
 ) {
   const { image } = params;
 
-  const filePath = path.join(process.cwd(), "imageloader", image);
+  const dirPath = path.join(process.cwd(), "public", image);
 
-  return Response.json({ image, filePath });
+  const files = await fs.readdir(dirPath);
+
+  const filePath = files.map((file) => {
+    return path.join(dirPath, file);
+  });
+
+  const imageObj = {
+    name: files,
+    path: filePath,
+  };
+  return Response.json(imageObj)
 }
