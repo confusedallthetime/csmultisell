@@ -1,0 +1,101 @@
+"use client";
+
+import { useState } from "react";
+
+type GalleryProps = {
+    images: string[];
+};
+
+export default function Gallery({ images }: GalleryProps) {
+    const [selectedImages, setSelectedImages] = useState<string[]>([]);
+    const [searchBar, setSearchBar] = useState<string>("");
+
+    const handleImageClick = (image: string) => {
+        setSelectedImages((current) => {
+            if (current.includes(image)) {
+                return current.filter((item) => item !== image);
+            }
+
+            return [...current, image];
+        });
+    };
+
+    const filteredImages = images.filter((item) => item.toLowerCase().includes(searchBar.toLowerCase()))
+
+    return (
+        <>
+            <input 
+                type="text" 
+                value={searchBar} 
+                onChange={(e) => setSearchBar(e.target.value)} 
+                placeholder="Search images..." 
+                className="mb-4 
+                w-full 
+                rounded-lg 
+                border 
+                border-[#B5C2D8] 
+                bg-gray-800 
+                p-2 
+                text-white" 
+            />
+            
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-4 justify-items-center">
+                {filteredImages.map((filteredImage) => {
+                    const isSelected = selectedImages.includes(filteredImage);
+
+                    const name = filteredImage
+                        .split("/")
+                        .pop()
+                        ?.replace(/\.[^/.]+$/, "");
+
+                    return (
+                        <div
+                            key={filteredImage}
+                            onClick={() => handleImageClick(filteredImage)}
+                            className={`
+                                relative
+                                cursor-pointer
+                                overflow-hidden
+                                border-2
+                                border-[#B5C2D8]
+                                bg-gray-800
+                                rounded-lg
+                                shadow-md
+                                transition-all
+                                duration-150
+                                ${isSelected ? "scale-[0.94]" : "scale-100"}
+                            `}
+                        >
+                            {/* Image */}
+                            <div className="p-[3px]">
+                                <img
+                                    draggable = "false"
+                                    src={filteredImage}
+                                    alt=""
+                                    className="max-h-[150px] w-auto"
+                                />
+                            </div>
+
+                            {/* Name */}
+                            <div className="bg-gray-600 text-center">
+                                <p className="m-0 text-sm text-white">
+                                    {name}
+                                </p>
+                            </div>
+
+                            {/* Selection corners */}
+                            {isSelected && (
+                                <>
+                                    <span className="absolute top-0 left-0 h-5 w-5 border-t-2 border-l-2 border-red-500" />
+                                    <span className="absolute top-0 right-0 h-5 w-5 border-t-2 border-r-2 border-red-500" />
+                                    <span className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-red-500" />
+                                    <span className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-red-500" />
+                                </>
+                            )}
+                        </div>
+                    );
+                })}
+            </div>
+        </>
+    );
+}
