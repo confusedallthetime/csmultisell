@@ -10,7 +10,7 @@ const MainBox = ({ children }: MainBoxProps) => {
                 <p>This is the main content area.</p>
             </div>
 
-            <div className="overflow-y-scroll w-4/5 h-4/6">
+            <div className="w-4/5 h-4/6">
                 {children}
             </div>
         </main>

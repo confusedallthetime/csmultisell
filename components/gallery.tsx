@@ -1,57 +1,60 @@
 "use client";
 
 import { useState } from "react";
+import { useSelectedImages } from "@/components/selectionURL";
 
 type GalleryProps = {
     images: string[];
 };
 
 export default function Gallery({ images }: GalleryProps) {
-    const [selectedImages, setSelectedImages] = useState<string[]>([]);
-    const [searchBar, setSearchBar] = useState<string>("");
+    const [searchBar, setSearchBar] = useState("");
 
-    const handleImageClick = (image: string) => {
-        setSelectedImages((current) => {
-            if (current.includes(image)) {
-                return current.filter((item) => item !== image);
-            }
+    const {
+        selectedImages,
+        toggleImage,
+    } = useSelectedImages();
 
-            return [...current, image];
-        });
-    };
-
-    const filteredImages = images.filter((item) => item.toLowerCase().includes(searchBar.toLowerCase()))
+    const filteredImages = images.filter((item) =>
+        item.toLowerCase().includes(searchBar.toLowerCase())
+    );
 
     return (
         <>
-            <input 
-                type="text" 
-                value={searchBar} 
-                onChange={(e) => setSearchBar(e.target.value)} 
-                placeholder="Search images..." 
-                className="mb-4 
-                w-full 
-                rounded-lg 
-                border 
-                border-[#B5C2D8] 
-                bg-gray-800 
-                p-2 
-                text-white" 
+            <input
+                type="text"
+                value={searchBar}
+                onChange={(e) => setSearchBar(e.target.value)}
+                placeholder="Search images..."
+                className="
+                    mb-4
+                    w-full
+                    rounded-lg
+                    border
+                    border-[#B5C2D8]
+                    bg-gray-800
+                    p-2
+                    text-white
+                "
             />
-            
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-4 justify-items-center">
+
+            <div className="overflow-y-scroll max-h-[90%] min-h-0 grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-4 justify-items-center">
                 {filteredImages.map((filteredImage) => {
-                    const isSelected = selectedImages.includes(filteredImage);
+                    const isSelected =
+                        selectedImages.includes(filteredImage);
 
                     const name = filteredImage
                         .split("/")
                         .pop()
-                        ?.replace(/\.[^/.]+$/, "");
+                        ?.replace(/\.[^/.]+$/, "")
+                        .replace(/\./g, ":");
 
                     return (
                         <div
                             key={filteredImage}
-                            onClick={() => handleImageClick(filteredImage)}
+                            onClick={() =>
+                                toggleImage(filteredImage)
+                            }
                             className={`
                                 relative
                                 cursor-pointer
@@ -63,15 +66,18 @@ export default function Gallery({ images }: GalleryProps) {
                                 shadow-md
                                 transition-all
                                 duration-150
-                                ${isSelected ? "scale-[0.94]" : "scale-100"}
+                                ${
+                                    isSelected
+                                        ? "scale-[0.94]"
+                                        : "scale-100"
+                                }
                             `}
                         >
                             {/* Image */}
                             <div className="p-[3px]">
                                 <img
-                                    draggable = "false"
+                                    draggable={false}
                                     src={filteredImage}
-                                    alt=""
                                     className="max-h-[150px] w-auto"
                                 />
                             </div>
@@ -99,3 +105,4 @@ export default function Gallery({ images }: GalleryProps) {
         </>
     );
 }
+
