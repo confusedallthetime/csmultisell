@@ -1,4 +1,6 @@
 import React from "react";
+import DeleteCookies from "./cookiedelete";
+
 
 const Sidebar: React.FC = () => {
   return (
@@ -15,6 +17,7 @@ const Sidebar: React.FC = () => {
           Settings
         </div>
       </div>
+      <DeleteCookies></DeleteCookies>
     </aside>
   );
 };
