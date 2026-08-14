@@ -14,7 +14,7 @@ export default function DeleteCookies() {
             onClick={clearImages}
             className="border border-black h-[200px]"
         >
-            <p>hi</p>
+            clear
         </div>
     )
 }
