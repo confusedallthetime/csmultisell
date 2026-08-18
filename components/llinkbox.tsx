@@ -27,6 +27,7 @@ export default async function SteamLinkBox() {
             .split(".")[0];
     })
 
+    
 
     console.log("Filtered:", itemNames);
 
