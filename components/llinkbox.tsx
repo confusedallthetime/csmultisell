@@ -23,11 +23,20 @@ export default async function SteamLinkBox() {
 
     const itemNames = currentImages.map((image) => {
         return image.replace("/weaponcase/", "")
-            .replace(".", ":")
-            .split(".")[0];
+            .replaceAll(".", ":")
+            .replace(":webp", "");
     })
 
-    
+    const params = new URLSearchParams();
+
+    itemNames.forEach((itemName) =>{
+        params.append("items[]", itemName);
+    })
+
+    const linkStart = "https://steamcommunity.com/market/multisell?appid=730&contextid=2&items%5B%5D="
+
+
+
 
     console.log("Filtered:", itemNames);
 

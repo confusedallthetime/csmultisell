@@ -17,7 +17,6 @@ const Sidebar: React.FC = () => {
           Settings
         </div>
       </div>
-      <DeleteCookies></DeleteCookies>
     </aside>
   );
 };
