@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { useSelectedImages } from "@/components/selectionCookie";
 import DeleteCookies from "./cookiedelete";
+import { usePathname } from "next/navigation";
+import SteamLinkBox from "./llinkbox";
 
 type GalleryProps = {
     images: string[];
@@ -21,9 +23,13 @@ export default function Gallery({ images }: GalleryProps) {
         item.toLowerCase().includes(searchBar.toLowerCase())
     );
 
+    const pathname = usePathname();
+    const isWeaponCase = pathname.includes("weaponcase")
+
     return (
-        <>  <div className="flex">
-                
+        <>
+            <SteamLinkBox></SteamLinkBox>
+            <div className="flex">
                 <input
                     type="text"
                     value={searchBar}
@@ -40,18 +46,35 @@ export default function Gallery({ images }: GalleryProps) {
                         text-white
                     "
                 />
-                <div className="                        
+
+                <div
+                    className="
                         mb-4
                         ml-[5px]
                         w-[20%]
+                        cursor-pointer
                         rounded-lg
                         border
                         border-[#B5C2D8]
                         bg-[#B94A48]
                         p-2
-                        text-white" onClick={clearImages}></div>
+                        text-white
+                    "
+                    onClick={clearImages}
+                ></div>
             </div>
-            <div className="overflow-y-scroll max-h-[90%] min-h-0 grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-4 justify-items-center">
+
+            <div
+                className="
+                    max-h-[90%]
+                    min-h-0
+                    overflow-y-scroll
+                    grid
+                    grid-cols-[repeat(auto-fit,minmax(190px,1fr))]
+                    gap-4
+                    justify-items-center
+                "
+            >
                 {filteredImages.map((filteredImage) => {
                     const isSelected =
                         selectedImages.includes(filteredImage);
@@ -70,12 +93,16 @@ export default function Gallery({ images }: GalleryProps) {
                             }
                             className={`
                                 relative
+                                flex
+                                h-[220px]
+                                w-full
+                                flex-col
                                 cursor-pointer
                                 overflow-hidden
+                                rounded-lg
                                 border-2
                                 border-[#B5C2D8]
                                 bg-gray-800
-                                rounded-lg
                                 shadow-md
                                 transition-all
                                 duration-150
@@ -87,17 +114,31 @@ export default function Gallery({ images }: GalleryProps) {
                             `}
                         >
                             {/* Image */}
-                            <div className="p-[3px]">
+                            <div className="flex flex-1 items-center justify-center p-[3px]">
                                 <img
                                     draggable={false}
                                     src={filteredImage}
-                                    className="max-h-[150px] w-auto"
+                                    alt={name}
+                                    className="
+                                        max-h-[150px]
+                                        max-w-full
+                                        object-contain
+                                    "
                                 />
                             </div>
 
                             {/* Name */}
-                            <div className="bg-gray-600 text-center">
-                                <p className="m-0 text-sm text-white">
+                            <div
+                                className={`
+                                    flex
+                                    items-center
+                                    justify-center
+                                    bg-gray-600
+                                    px-1
+                                    ${isWeaponCase ? "min-h-[23px]" : "min-h-[50px]"}
+                                `}
+                            >
+                                <p className="m-0 text-center text-sm text-white">
                                     {name}
                                 </p>
                             </div>
@@ -106,8 +147,11 @@ export default function Gallery({ images }: GalleryProps) {
                             {isSelected && (
                                 <>
                                     <span className="absolute top-0 left-0 h-5 w-5 border-t-2 border-l-2 border-red-500" />
+
                                     <span className="absolute top-0 right-0 h-5 w-5 border-t-2 border-r-2 border-red-500" />
+
                                     <span className="absolute bottom-0 left-0 h-5 w-5 border-b-2 border-l-2 border-red-500" />
+
                                     <span className="absolute bottom-0 right-0 h-5 w-5 border-b-2 border-r-2 border-red-500" />
                                 </>
                             )}
@@ -118,4 +162,3 @@ export default function Gallery({ images }: GalleryProps) {
         </>
     );
 }
-

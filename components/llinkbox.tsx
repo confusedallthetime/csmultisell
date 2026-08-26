@@ -1,13 +1,12 @@
-import { cookies } from "next/headers";
+"use client";
 
+import Link from "next/link";
 
-
-export default async function SteamLinkBox() {
-    const cookieStore = await cookies();
-
-    const cookieValue = cookieStore.get("selectedImages")?.value
-
-    console.log("COOKIE:", cookieValue);
+export default function SteamLinkBox() {
+    const cookieValue = document.cookie
+        .split("; ")
+        .find((row) => row.startsWith("selectedImages="))
+        ?.split("=")[1];
 
     if (!cookieValue) {
         return <div>No images selected</div>;
@@ -22,23 +21,26 @@ export default async function SteamLinkBox() {
     }
 
     const itemNames = currentImages.map((image) => {
-        return image.replace("/weaponcase/", "")
+        return image
+            .replace("/weaponcase/", "")
+            .replace("/sticker/sticker-capsules/", "")
             .replaceAll(".", ":")
             .replace(":webp", "");
-    })
+    });
 
     const params = new URLSearchParams();
 
-    itemNames.forEach((itemName) =>{
+    itemNames.forEach((itemName) => {
         params.append("items[]", itemName);
-    })
+    });
 
-    const linkStart = "https://steamcommunity.com/market/multisell?appid=730&contextid=2&items%5B%5D="
+    const link =
+        "https://steamcommunity.com/market/multisell?appid=730&contextid=2&" +
+        params.toString();
 
-
-
-
-    console.log("Filtered:", itemNames);
-
-    return <div></div>
+    return (
+        <Link href={link} target="_blank" rel="noopener noreferrer">
+            Multisell Link
+        </Link>
+    );
 }

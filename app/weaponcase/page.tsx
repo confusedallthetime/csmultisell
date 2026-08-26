@@ -11,9 +11,9 @@ export default async function Page() {
   const images = entries
     .map((entry) => `/weaponcase/${entry.name}`);
 
-  console.log("Directory path:", dirPath); 
-  console.log("Entries:", entries); 
-  console.log("Images:", images);
+  //console.log("Directory path:", dirPath); 
+  //console.log("Entries:", entries); 
+  //console.log("Images:", images);
 
   return (<MainBox>
     <Gallery images={images} />

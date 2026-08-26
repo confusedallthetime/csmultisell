@@ -15,7 +15,6 @@ const MainBox = ({ children }: MainBoxProps) => {
             <div className="w-4/5 h-4/6">
                 {children}
             </div>
-            <SteamLinkBox></SteamLinkBox>
         </main>
     );
 };
