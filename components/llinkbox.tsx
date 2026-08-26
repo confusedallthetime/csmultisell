@@ -17,6 +17,14 @@ export default function SteamLinkBox() {
         setLoaded(true);
     }, []);
 
+    if (!loaded) {
+        return <div>HI</div>;
+    }
+
+    if (!cookieValue) {
+        return <div>No images selected</div>;
+    }
+
     let currentImages: string[] = [];
 
     try {
