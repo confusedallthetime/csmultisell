@@ -1,16 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 export default function SteamLinkBox() {
-    const cookieValue = document.cookie
-        .split("; ")
-        .find((row) => row.startsWith("selectedImages="))
-        ?.split("=")[1];
+    const [cookieValue, setCookieValue] = useState<string | null>(null);
+    const [loaded, setLoaded] = useState(false);
 
-    if (!cookieValue) {
-        return <div>No images selected</div>;
-    }
+    useEffect(() => {
+        const value = document.cookie
+            .split("; ")
+            .find((row) => row.startsWith("selectedImages="))
+            ?.split("=")[1];
+
+        setCookieValue(value ?? null);
+        setLoaded(true);
+    }, []);
 
     let currentImages: string[] = [];
 
