@@ -1,5 +1,6 @@
 import React from "react";
 import DeleteCookies from "./cookiedelete";
+import Link from "next/link";
 
 
 const Sidebar: React.FC = () => {
@@ -11,10 +12,10 @@ const Sidebar: React.FC = () => {
           Home
         </div>
         <div className="flex justify-center items-center border-t border-black transition-all duration-300 ease-in-out h-12 hover:h-16">
-          Dashboard
+          <Link href="/weaponcase">Weaponcases</Link>
         </div>
         <div className="flex justify-center items-center overflow-hidden border-t border-black transition-all duration-300 ease-in-out h-12 hover:h-16">
-          Settings
+          <Link href="/stickercapsules">Sticker Capsules</Link>
         </div>
       </div>
     </aside>

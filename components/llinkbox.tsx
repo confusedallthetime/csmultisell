@@ -1,25 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { useState } from "react";
+
 
 export default function SteamLinkBox() {
-    const [cookieValue, setCookieValue] = useState<string | null>(null);
-    const [loaded, setLoaded] = useState(false);
+    const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
-        const value = document.cookie
-            .split("; ")
-            .find((row) => row.startsWith("selectedImages="))
-            ?.split("=")[1];
-
-        setCookieValue(value ?? null);
-        setLoaded(true);
+        setMounted(true);
     }, []);
 
-    if (!loaded) {
-        return <div>HI</div>;
+    if (!mounted) {
+        return null;
     }
+
+    const cookieValue = document.cookie
+        .split("; ")
+        .find((row) => row.startsWith("selectedImages="))
+        ?.split("=")[1];
 
     if (!cookieValue) {
         return <div>No images selected</div>;
