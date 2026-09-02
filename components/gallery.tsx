@@ -19,7 +19,7 @@ export default function Gallery({ images }: GalleryProps) {
         clearImages,
     } = useSelectedImages();
 
-    const filteredImages = images.filter((item) =>
+    const filteredImages = images.filter((item) => 
         item.toLowerCase().includes(searchBar.toLowerCase())
     );
 
@@ -76,21 +76,23 @@ export default function Gallery({ images }: GalleryProps) {
                 "
             >
                 {filteredImages.map((filteredImage) => {
-                    const isSelected =
-                        selectedImages.includes(filteredImage);
-
                     const name = filteredImage
                         .split("/")
                         .pop()
                         ?.replace(/\.[^/.]+$/, "")
-                        .replace(/\./g, ":");
+                        .replace(/\./g, ":") ?? "";
+
+                    const isSelected =
+                        selectedImages.includes(name);
 
                     return (
                         <div
                             key={filteredImage}
-                            onClick={() =>
-                                toggleImage(filteredImage)
-                            }
+                            onClick={() => {
+                                //console.log(name);
+                                //console.log(filteredImage);
+                                toggleImage(name)
+                            }}
                             className={`
                                 relative
                                 flex
