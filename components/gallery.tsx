@@ -19,9 +19,15 @@ export default function Gallery({ images }: GalleryProps) {
         clearImages,
     } = useSelectedImages();
 
-    const filteredImages = images.filter((item) => 
-        item.toLowerCase().includes(searchBar.toLowerCase())
-    );
+    const filteredImages = images.filter((item) => {
+        const name = item
+            .split("/")
+            .pop()
+            ?.replace(/\.[^/.]+$/, "")
+            .replace(/\./g, ":") ?? "";
+
+        return name.toLowerCase().includes(searchBar.toLowerCase())
+    });
 
     const pathname = usePathname();
     const isWeaponCase = pathname.includes("weaponcase")
