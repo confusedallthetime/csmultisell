@@ -5,6 +5,8 @@ import { useSelectedImages } from "@/components/selectionCookie";
 import DeleteCookies from "./cookiedelete";
 import { usePathname } from "next/navigation";
 import SteamLinkBox from "./llinkbox";
+import Image from "next/image";
+
 
 type GalleryProps = {
     images: string[];
@@ -135,16 +137,15 @@ export default function Gallery({ images }: GalleryProps) {
                         >
                             {/* Image */}
                             <div className="flex flex-1 items-center justify-center p-[3px]">
-                                <img
-                                    draggable={false}
-                                    src={filteredImage}
-                                    alt={name}
-                                    className="
-                                        max-h-[150px]
-                                        max-w-full
-                                        object-contain
-                                    "
-                                />
+                                <div className="relative h-[150px] w-full">
+                                    <Image
+                                        draggable={false}
+                                        src={filteredImage}
+                                        alt={name}
+                                        fill
+                                        className="object-contain"
+                                    />
+                                </div>
                             </div>
 
                             {/* Name */}

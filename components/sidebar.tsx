@@ -20,6 +20,9 @@ const Sidebar: React.FC = () => {
         <div className="flex justify-center items-center overflow-hidden border-t border-black transition-all duration-300 ease-in-out h-12 hover:h-16">
           <Link href="/autographcapsules">Autograph Capsules</Link>
         </div>
+        <div className="flex justify-center items-center overflow-hidden border-t border-black transition-all duration-300 ease-in-out h-12 hover:h-16">
+          <Link href="/stickers">All Stickers</Link>
+        </div>
       </div>
     </aside>
   );
