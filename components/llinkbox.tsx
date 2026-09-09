@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { useState } from "react";
-
+import { usePathname } from "next/navigation";
 
 export default function SteamLinkBox() {
+    const pathname = usePathname();
+
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
@@ -15,6 +17,9 @@ export default function SteamLinkBox() {
     if (!mounted) {
         return null;
     }
+
+    
+    const isSticker = pathname.includes("sticker") || pathname.includes("capsules");
 
     const cookieValue = document.cookie
         .split("; ")
@@ -33,13 +38,26 @@ export default function SteamLinkBox() {
         currentImages = [];
     }
 
-    const itemNames = currentImages.map((image) => {
-        return image
-            .replace("/weaponcase/", "")
-            .replace("/sticker/sticker-capsules/", "")
-            .replaceAll(".", ":")
-            .replace(":webp", "");
-    });
+    let itemNames;
+
+    if (isSticker){
+        itemNames = currentImages.map((image) => {
+            return image
+                .replace("/weaponcase/", "")
+                .replace("/sticker/sticker-capsules/", "")
+                .replaceAll(".", "|")
+                .replace(":webp", "");
+        });
+    }else{
+        itemNames = currentImages.map((image) => {
+            return image
+                .replace("/weaponcase/", "")
+                .replace("/sticker/sticker-capsules/", "")
+                .replaceAll(".", ":")
+                .replace(":webp", "");
+        });
+    }
+
 
     const params = new URLSearchParams();
 

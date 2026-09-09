@@ -31,6 +31,7 @@ export default function Gallery({ images }: GalleryProps) {
 
     const pathname = usePathname();
     const isWeaponCase = pathname.includes("weaponcase")
+    const isSticker = pathname.includes("sticker") || pathname.includes("capsules");
 
     return (
         <>
@@ -82,11 +83,22 @@ export default function Gallery({ images }: GalleryProps) {
                 "
             >
                 {filteredImages.map((filteredImage) => {
-                    const name = filteredImage
-                        .split("/")
-                        .pop()
-                        ?.replace(/\.[^/.]+$/, "")
-                        .replace(/\./g, ":") ?? "";
+                    let name;
+
+                    if (isSticker){
+                        name = filteredImage
+                            .split("/")
+                            .pop()
+                            ?.replace(/\.[^/.]+$/, "")
+                            .replace(/\./g, "|") ?? "";
+                    }else{
+                        name = filteredImage
+                            .split("/")
+                            .pop()
+                            ?.replace(/\.[^/.]+$/, "")
+                            .replace(/\./g, ":") ?? "";
+                    }
+
 
                     const isSelected =
                         selectedImages.includes(name);
