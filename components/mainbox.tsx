@@ -1,19 +1,20 @@
 import SteamLinkBox from "./llinkbox";
 
 type MainBoxProps = {
-    children: React.ReactNode;
+    content: React.ReactNode;
+    topcontent: React.ReactNode;
 };
 
-const MainBox = ({ children }: MainBoxProps) => {
+const MainBox = ({ content, topcontent  }: MainBoxProps) => {
     return (
         <main className="h-screen flex flex-col items-center justify-center">
             <div className="h-1/5">
                 <h1>Welcome</h1>
-                <p>This is the main content area.</p>
+                {topcontent}
             </div>
 
             <div className="w-4/5 h-4/6">
-                {children}
+                {content}
             </div>
         </main>
     );

@@ -15,7 +15,8 @@ export default async function Page() {
   //console.log("Entries:", entries); 
   //console.log("Images:", images);
 
-  return (<MainBox>
-    <Gallery images={images} />
-  </MainBox>);
+  return (<MainBox 
+    content={<Gallery images={images} />}
+    topcontent = {<div></div>}
+    />);
 }

@@ -9,7 +9,7 @@ const Sidebar: React.FC = () => {
       <h2>Menu</h2>
       <div className="flex flex-col">
         <div className="flex justify-center items-center border-t border-black transition-all duration-300 ease-in-out h-12 hover:h-16">
-          Home
+          <Link href="/">Home</Link>
         </div>
         <div className="flex justify-center items-center border-t border-black transition-all duration-300 ease-in-out h-12 hover:h-16">
           <Link href="/weaponcase">Weaponcases</Link>
