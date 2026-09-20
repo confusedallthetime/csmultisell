@@ -12,12 +12,14 @@ type GalleryProps = {
     images1: string[];
     images2: string[];
     images3: string[];
+    images4: string[];
 };
 
-export default function Gallery2({
-    images1, // NEW
-    images2, // NEW
-    images3, // NEW
+export default function armoryGallery({
+    images1, 
+    images2, 
+    images3, 
+    images4,
 }: GalleryProps) {
 
     const [searchBar, setSearchBar] = useState("");
@@ -28,11 +30,12 @@ export default function Gallery2({
         clearImages,
     } = useSelectedImages();
 
-    // NEW: put the 3 arrays into sections
+    
     const sections = [
-        { title: "Armory", images: images1 },
-        { title: "Weapons", images: images2 },
-        { title: "Other", images: images3 },
+        { title: "Amory Cases", images: images1 },
+        { title: "Community 2025 Stickers", images: images2 },
+        { title: "Fruits And Veggies Stickers", images: images3 },
+        { title: "Auto Racing Stickers", images: images4}
     ];
 
     return (
@@ -70,9 +73,15 @@ export default function Gallery2({
                         bg-[#B94A48]
                         p-2
                         text-white
+                        transition-all
+                        duration-100
+                        active:translate-y-[2px]
+
                     "
                     onClick={clearImages}
-                />
+                >
+                    Clear Selected
+                </div>
             </div>
 
 
@@ -104,13 +113,9 @@ export default function Gallery2({
                         <div key={section.title}>
 
                             {/*section title */}
-                            <h2 className="mb-2 mt-4 text-xl font-bold text-white">
+                            <h2 className="mb-2 mt-4 text-xl font-bold">
                                 {section.title}
                             </h2>
-
-                            {/* divider */}
-                            <div className="mb-4 h-px w-full bg-[#B5C2D8]" />
-
 
                             {/* griod */}
                             <div
@@ -142,6 +147,7 @@ export default function Gallery2({
                                                 flex
                                                 h-[220px]
                                                 w-full
+                                                max-w-[220px]
                                                 flex-col
                                                 cursor-pointer
                                                 overflow-hidden

@@ -68,9 +68,15 @@ export default function Gallery({ images }: GalleryProps) {
                         bg-[#B94A48]
                         p-2
                         text-white
+                        transition-all
+                        duration-100
+                        active:translate-y-[2px]
+
                     "
                     onClick={clearImages}
-                ></div>
+                >
+                    Clear Selected
+                </div>
             </div>
 
             <div

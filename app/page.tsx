@@ -1,6 +1,6 @@
 import React from "react";
 import MainBox from "../components/mainbox";
-import Gallery2 from "@/components/gallery2";
+import Gallery2 from "@/components/armoryGallery";
 
 const App: React.FC = () => {
 const community2025Stickers = [
@@ -107,16 +107,19 @@ const autoRacingStickers = [
     "/sticker/sticker/Sticker . W Performance Tires.webp",
 ];
 
-
+const armorycases = [
+  "/weaponcase/Fever Case.webp"
+];
 
     return (
         <div>
             <MainBox
                 content={
                     <Gallery2
-                        images1={community2025Stickers}
-                        images2={fruitsAndVeggiesStickers}
-                        images3={autoRacingStickers}
+                        images1={armorycases}
+                        images2={community2025Stickers}
+                        images3={fruitsAndVeggiesStickers}
+                        images4={autoRacingStickers}
                     />
                 }
                 topcontent={
