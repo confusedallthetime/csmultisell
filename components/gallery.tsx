@@ -2,11 +2,9 @@
 
 import { useState } from "react";
 import { useSelectedImages } from "@/components/selectionCookie";
-import DeleteCookies from "./cookiedelete";
-import { usePathname } from "next/navigation";
 import SteamLinkBox from "./llinkbox";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
-
 
 type GalleryProps = {
     images: string[];
@@ -21,31 +19,64 @@ export default function Gallery({ images }: GalleryProps) {
         clearImages,
     } = useSelectedImages();
 
-    const filteredImages = images.filter((item) => {
-        const name = item
-            .split("/")
-            .pop()
-            ?.replace(/\.[^/.]+$/, "")
-            .replace(/\./g, ":") ?? "";
-
-        return name.toLowerCase().includes(searchBar.toLowerCase())
-    });
-
     const pathname = usePathname();
-    const isWeaponCase = pathname.includes("weaponcase")
-    const isSticker = pathname.includes("sticker") || pathname.includes("capsules");
+
+    const isWeaponCase = pathname.includes("weaponcase");
+    const isSticker =
+        pathname.includes("sticker") || pathname.includes("capsules");
+
+    // Convert filenames/search text into a consistent format.
+    // Example:
+    // "ninja.in.pyjama.budapest"
+    // becomes
+    // "ninja in pyjama budapest"
+    const normalizeSearch = (text: string) => {
+        return text
+            .toLowerCase()
+            .replace(/[.:_-]+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+    };
+
+    // Get the display/selection name from an image path
+    const getImageName = (path: string) => {
+        const filename =
+            path
+                .split("/")
+                .pop()
+                ?.replace(/\.[^/.]+$/, "") ?? "";
+
+        if (isSticker) {
+            return filename.replace(/\./g, "|");
+        }
+
+        return filename.replace(/\./g, ":");
+    };
+
+    const filteredImages = images.filter((item) => {
+        const filename =
+            item
+                .split("/")
+                .pop()
+                ?.replace(/\.[^/.]+$/, "") ?? "";
+
+        return normalizeSearch(filename).includes(
+            normalizeSearch(searchBar)
+        );
+    });
 
     return (
         <>
-            <SteamLinkBox></SteamLinkBox>
-            <div className="flex">
+            <SteamLinkBox />
+
+            {/* Search + Clear */}
+            <div className="flex w-full items-center gap-[5px] mb-4">
                 <input
                     type="text"
                     value={searchBar}
                     onChange={(e) => setSearchBar(e.target.value)}
                     placeholder="Search images..."
                     className="
-                        mb-4
                         w-[80%]
                         rounded-lg
                         border
@@ -53,13 +84,16 @@ export default function Gallery({ images }: GalleryProps) {
                         bg-gray-800
                         p-2
                         text-white
+                        placeholder:text-gray-400
+                        focus:border-blue-500
+                        focus:outline-none
                     "
                 />
 
-                <div
+                <button
+                    type="button"
+                    onClick={clearImages}
                     className="
-                        mb-4
-                        ml-[5px]
                         w-[20%]
                         cursor-pointer
                         rounded-lg
@@ -71,14 +105,13 @@ export default function Gallery({ images }: GalleryProps) {
                         transition-all
                         duration-100
                         active:translate-y-[2px]
-
                     "
-                    onClick={clearImages}
                 >
                     Clear Selected
-                </div>
+                </button>
             </div>
 
+            {/* Gallery */}
             <div
                 className="
                     max-h-[90%]
@@ -91,22 +124,7 @@ export default function Gallery({ images }: GalleryProps) {
                 "
             >
                 {filteredImages.map((filteredImage) => {
-                    let name;
-
-                    if (isSticker){
-                        name = filteredImage
-                            .split("/")
-                            .pop()
-                            ?.replace(/\.[^/.]+$/, "")
-                            .replace(/\./g, "|") ?? "";
-                    }else{
-                        name = filteredImage
-                            .split("/")
-                            .pop()
-                            ?.replace(/\.[^/.]+$/, "")
-                            .replace(/\./g, ":") ?? "";
-                    }
-
+                    const name = getImageName(filteredImage);
 
                     const isSelected =
                         selectedImages.includes(name);
@@ -114,11 +132,7 @@ export default function Gallery({ images }: GalleryProps) {
                     return (
                         <div
                             key={filteredImage}
-                            onClick={() => {
-                                //console.log(name);
-                                //console.log(filteredImage);
-                                toggleImage(name)
-                            }}
+                            onClick={() => toggleImage(name)}
                             className={`
                                 relative
                                 flex
@@ -162,7 +176,11 @@ export default function Gallery({ images }: GalleryProps) {
                                     justify-center
                                     bg-gray-600
                                     px-1
-                                    ${isWeaponCase ? "min-h-[23px]" : "min-h-[50px]"}
+                                    ${
+                                        isWeaponCase
+                                            ? "min-h-[23px]"
+                                            : "min-h-[50px]"
+                                    }
                                 `}
                             >
                                 <p className="m-0 text-center text-sm text-white">
