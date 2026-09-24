@@ -90,6 +90,8 @@ export default function armoryGallery({
                     max-h-[90%]
                     min-h-0
                     overflow-y-scroll
+                    p-2
+                    custom-scrollbar
                 "
             >
 
@@ -113,7 +115,7 @@ export default function armoryGallery({
                         <div key={section.title}>
 
                             {/*section title */}
-                            <h2 className="mb-2 mt-4 text-xl font-bold">
+                            <h2 className="mb-2 mt-4 text-xl font-bold text-white">
                                 {section.title}
                             </h2>
 

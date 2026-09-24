@@ -6,6 +6,7 @@ import SteamLinkBox from "./llinkbox";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 
+
 type GalleryProps = {
     images: string[];
 };
@@ -25,11 +26,7 @@ export default function Gallery({ images }: GalleryProps) {
     const isSticker =
         pathname.includes("sticker") || pathname.includes("capsules");
 
-    // Convert filenames/search text into a consistent format.
-    // Example:
-    // "ninja.in.pyjama.budapest"
-    // becomes
-    // "ninja in pyjama budapest"
+
     const normalizeSearch = (text: string) => {
         return text
             .toLowerCase()
@@ -113,7 +110,8 @@ export default function Gallery({ images }: GalleryProps) {
 
             {/* Gallery */}
             <div
-                className="
+                className="\
+                    custom-scrollbar
                     max-h-[90%]
                     min-h-0
                     overflow-y-scroll
@@ -121,6 +119,7 @@ export default function Gallery({ images }: GalleryProps) {
                     grid-cols-[repeat(auto-fit,minmax(190px,1fr))]
                     gap-4
                     justify-items-center
+                    p-2
                 "
             >
                 {filteredImages.map((filteredImage) => {
@@ -148,6 +147,7 @@ export default function Gallery({ images }: GalleryProps) {
                                 shadow-md
                                 transition-all
                                 duration-150
+
                                 ${
                                     isSelected
                                         ? "scale-[0.94]"
